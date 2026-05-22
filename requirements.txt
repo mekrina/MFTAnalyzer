@@ -1,0 +1,6 @@
+# NTFS $MFT 取证分析工具 — Python 依赖清单
+# 本项目完全使用 Python 3.8+ 标准库 (struct, argparse, json, csv, logging, unittest 等)
+# 无需安装任何第三方包, 开箱即用
+#
+# 运行测试: python -m unittest discover tests -v
+# Python >= 3.8 (已在 3.12 测试通过)

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang='zh'><head>
+<meta charset='UTF-8'><title>MFT 取证报告</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font:14px/1.6 'Segoe UI',Arial,sans-serif;background:#1a1a2e;color:#e0e0e0;padding:20px}
+    h1{color:#e94560;border-bottom:2px solid #e94560;padding-bottom:8px;margin-bottom:16px}
+    h2{color:#0f3460;background:#16213e;padding:8px 16px;border-radius:4px;margin:24px 0 12px}
+    .summary{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .card{background:#16213e;border-radius:8px;padding:16px;min-width:140px;flex:1;text-align:center}
+    .card .num{font-size:28px;font-weight:bold;color:#e94560}
+    .card .label{font-size:12px;color:#a0a0a0;margin-top:4px}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+    th{background:#0f3460;color:#e94560;padding:8px 6px;text-align:left;position:sticky;top:0}
+    td{padding:6px;border-bottom:1px solid #333}
+    tr.deleted td{color:#ff6b6b}
+    tr.dir td{color:#48dbfb}
+    tr:hover{background:#1a1a3e}
+    .alert{background:#3d1a1a;border-left:3px solid #e94560;padding:8px 12px;margin:4px 0;border-radius:4px}
+    .alert .rec{color:#e94560;font-weight:bold}
+    .timeline-item{background:#16213e;border-radius:4px;padding:8px 12px;margin:4px 0;display:flex;gap:12px;align-items:center}
+    .timeline-item .ts{color:#48dbfb;min-width:180px;font:13px monospace}
+    .timeline-item .cat{background:#0f3460;padding:2px 8px;border-radius:3px;font-size:11px;white-space:nowrap}
+    .timeline-item.del{opacity:.6}
+    .section{margin-bottom:32px}
+    </style></head><body>
+<h1>NTFS $MFT 数字取证分析报告</h1>
+<div class='summary'>
+<div class='card'><div class='num'>9</div><div class='label'>MFT 记录总数</div></div>
+<div class='card'><div class='num'>7</div><div class='label'>使用中</div></div>
+<div class='card'><div class='num'>2</div><div class='label'>已删除</div></div>
+<div class='card'><div class='num'>1</div><div class='label'>可疑时间戳</div></div>
+<div class='card'><div class='num'>68.1 MB</div><div class='label'>文件总大小</div></div>
+</div>
+<div class='section'><h2>文件类型分类</h2><table>
+<tr><th>类别</th><th>数量</th><th>总大小</th></tr>
+<tr><td>文档</td><td>5</td><td>4.0 MB</td></tr>
+<tr><td>其他</td><td>2</td><td>64.1 MB</td></tr>
+<tr><td>目录</td><td>2</td><td>0.0 B</td></tr>
+</table></div>
+<div class='section'><h2>文件清单</h2>
+<table>
+<tr><th>Rec#</th><th>名称</th><th>路径</th><th>大小</th><th>分类</th><th>SI-创建时间</th><th>SI-修改时间</th></tr>
+<tr class=''><td>0</td><td>$MFT</td><td>\$MFT</td><td>100.0 KB</td><td>其他</td><td>2024-09-01T08:00:00.000Z</td><td>2025-06-10T12:00:00.000Z</td></tr>
+<tr class='dir'><td>5</td><td>.</td><td>\</td><td>0.0 B</td><td>目录</td><td>2024-09-01T08:00:00.000Z</td><td>2025-06-10T12:00:00.000Z</td></tr>
+<tr class='dir'><td>24</td><td>Documents</td><td>\Documents</td><td>0.0 B</td><td>目录</td><td>2025-01-15T14:30:00.000Z</td><td>2025-06-10T12:00:00.000Z</td></tr>
+<tr class=''><td>36</td><td>2025年度安全审计报告_v2_final.docx</td><td>\Documents\2025年度安全审计报告_v2_final.docx</td><td>2.3 MB</td><td>文档</td><td>2025-01-15T14:30:00.000Z</td><td>2025-05-20T22:10:00.000Z</td></tr>
+<tr class=''><td>37</td><td>notes_passwords.txt</td><td>\Documents\notes_passwords.txt</td><td>2.0 KB</td><td>文档</td><td>2025-06-10T12:00:00.000Z</td><td>2025-06-10T12:00:00.000Z</td></tr>
+<tr class='deleted'><td>54</td><td>employee_salary_2024.xlsx</td><td>\Documents\employee_salary_2024.xlsx</td><td>512.0 KB</td><td>文档</td><td>2024-09-01T08:00:00.000Z</td><td>2024-09-01T08:00:00.000Z</td></tr>
+<tr class='deleted'><td>55</td><td>client_contract.pdf</td><td>\client_contract.pdf</td><td>1.0 MB</td><td>文档</td><td>2025-01-15T14:30:00.000Z</td><td>2025-01-15T14:30:00.000Z</td></tr>
+<tr class=''><td>66</td><td>secret_plan.docx</td><td>\Documents\secret_plan.docx</td><td>128.0 KB</td><td>文档</td><td>2025-05-20T22:10:00.000Z</td><td>2025-05-20T22:10:00.000Z</td></tr>
+<tr class=''><td>78</td><td>$LogFile</td><td>\$LogFile</td><td>64.0 MB</td><td>其他</td><td>2024-09-01T08:00:00.000Z</td><td>2024-09-01T08:00:00.000Z</td></tr>
+</table></div>
+<div class='section'><h2>时间戳篡改检测 (Timestomp)</h2>
+<p style='color:#a0a0a0;margin-bottom:8px'>SI 与 FN 时间戳不一致可能表示反取证行为 (timestomping). 阈值: &gt;2 秒差异.</p>
+<div class='alert'><span class='rec'>#66</span> <strong>secret_plan.docx</strong><br><span style='font-size:12px;color:#ffaaaa'>创建时间: SI=2025-05-20T22:10:00.000Z, FN=2024-09-01T08:00:00.000Z, Δ=22601400s | 修改时间: SI=2025-05-20T22:10:00.000Z, FN=2024-09-01T08:00:00.000Z, Δ=22601400s | 访问时间: SI=2025-05-20T22:10:00.000Z, FN=2024-09-01T08:00:00.000Z, Δ=22601400s</span></div>
+</div>
+<div class='section'><h2>活动时间线 (最近 200 条)</h2>
+<p style='color:#a0a0a0;margin-bottom:8px'>按 SI 创建时间降序排列</p>
+<div class='timeline-item '><span class='ts'>2025-06-10T12:00:00.000Z</span><span class='cat'>文档</span><span>notes_passwords.txt</span><span style='color:#888;margin-left:auto'>2.0 KB</span></div>
+<div class='timeline-item '><span class='ts'>2025-05-20T22:10:00.000Z</span><span class='cat'>文档</span><span>secret_plan.docx</span><span style='color:#888;margin-left:auto'>128.0 KB</span></div>
+<div class='timeline-item '><span class='ts'>2025-01-15T14:30:00.000Z</span><span class='cat'>其他</span><span>Documents</span><span style='color:#888;margin-left:auto'>0.0 B</span></div>
+<div class='timeline-item '><span class='ts'>2025-01-15T14:30:00.000Z</span><span class='cat'>文档</span><span>2025年度安全审计报告_v2_final.docx</span><span style='color:#888;margin-left:auto'>2.3 MB</span></div>
+<div class='timeline-item del'><span class='ts'>2025-01-15T14:30:00.000Z</span><span class='cat'>文档</span><span>client_contract.pdf</span><span style='color:#888;margin-left:auto'>1.0 MB</span></div>
+<div class='timeline-item '><span class='ts'>2024-09-01T08:00:00.000Z</span><span class='cat'>其他</span><span>$MFT</span><span style='color:#888;margin-left:auto'>100.0 KB</span></div>
+<div class='timeline-item '><span class='ts'>2024-09-01T08:00:00.000Z</span><span class='cat'>其他</span><span>.</span><span style='color:#888;margin-left:auto'>0.0 B</span></div>
+<div class='timeline-item del'><span class='ts'>2024-09-01T08:00:00.000Z</span><span class='cat'>文档</span><span>employee_salary_2024.xlsx</span><span style='color:#888;margin-left:auto'>512.0 KB</span></div>
+<div class='timeline-item '><span class='ts'>2024-09-01T08:00:00.000Z</span><span class='cat'>其他</span><span>$LogFile</span><span style='color:#888;margin-left:auto'>64.0 MB</span></div>
+</div>
+</body></html>
