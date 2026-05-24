@@ -29,8 +29,6 @@ NTFS 文件系统中，每个文件和目录在 `$MFT` 文件中占有一条 102
 4. Timestomp 检测告警面板（列出每条可疑记录的具体时间差异）；
 5. 活动时间线视图（按 SI 创建时间降序排列，每条含时间戳、类别标签、文件名和大小，最多显示 200 条）。
 
-报告可直接用浏览器打开，也可以打印为 PDF 存档。
-
 **增强功能**：作业要求中列出的增强项均已实现。
 - 日志记录：通过 `--log-level` 控制输出级别（DEBUG/INFO/WARNING/ERROR），`--log-file` 可将日志写入文件。日志含时间戳、模块名和详细信息。
 - 进度条显示：处理超过 100 条记录时，在 stderr 显示文本进度条（`\r` 原位刷新），含百分比、已处理/总数、每秒记录数和预估剩余时间。小文件不显示，避免刷屏。
@@ -154,6 +152,9 @@ python -m src.main mft.dump --show-path --detect-timestomp -f html -o 取证报�
 `--deleted-only` 能筛选出已删除文件
 ![alt text](assets/image-2.png)
 
+`--min-size` 能正确筛出大小大于某个指定值的文件
+![alt text](assets/image-6.png)
+
 `--detect-timestomp` 可以成功检测出反取证痕迹
 ![alt text](assets/image.png)
 
@@ -170,7 +171,7 @@ python -m src.main mft.dump --show-path --detect-timestomp -f html -o 取证报�
 ![simple](assets/进度.png)
 
 同时通过`--dump-record`和`--log-level DEBUG`支持调试功能
-`--dump-record` 打印`$MFT`中的某条项目的原始十六进制数据，方便取证专家进行调试分析原因
+`--dump-record` 打印指定MFT项的原始十六进制数据，方便取证专家进行调试分析原因
 ![alt text](assets/image-4.png)
 `--log-level DEBUG`会打印更多的调试信息
 ![alt text](assets/image-5.png)
